@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XLF Translator</title>
+    <meta name="description" content="Traductor de archivos XLF con base de datos local y API">
+    <meta name="theme-color" content="#2196F3">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1976D2;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .file-input {
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat-box {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .log {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .info-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #E3F2FD;
+            border-radius: 4px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Traductor de archivos XLF - Business Central</h1>
+        <!-- Carga de archivo -->
+        <div class="section">
+            <h2>Cargar Archivo XLF</h2>
+            <input type="file" id="fileInput" accept=".xlf,.xliff" class="file-input">
+
+            <div id="fileInfo" class="hidden">
+                <p><strong>Archivo:</strong> <span id="fileName"></span></p>
+                <p><strong>Idiomas:</strong> <span id="languages"></span></p>
+                <p><strong>Total segmentos:</strong> <span id="totalSegments"></span></p>
+                <p><strong>Segmentos únicos:</strong> <span id="uniqueSegments"></span></p>
+            </div>
+        </div>
+
+        <!-- Traducción -->
+        <div class="section">
+            <button id="translateBtn" disabled>Traducir</button>
+
+            <div id="progressSection" class="hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Procesando...</p>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="resultsSection" class="section hidden">
+            <h2>Resultado</h2>
+            <button id="downloadBtn">Descargar Archivo Traducido</button>
+        </div>
+
+        <!-- Log -->
+        <div class="section">
+            <h2>Registro</h2>
+            <div class="log" id="logContainer"></div>
+        </div>
+
+        <!-- <script src="app.js"></script> -->
+        <script type="module" src="app.js"></script>
+
+        <!-- Service Worker -->
+        <script>
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.error('Error SW:', err));
+            }
+        </script>
+    </div>
+</body>
+
+</html>

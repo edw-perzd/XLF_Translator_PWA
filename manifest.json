@@ -1,0 +1,23 @@
+{
+  "name": "XLF Translator",
+  "short_name": "XLFTrans",
+  "description": "Aplicación PWA para traducir archivos XLF con base de datos local sin conexión y sincronización con API cuando haya internet.",
+  
+  "lang": "es-MX",
+  "dir": "ltr",
+  
+  "start_url": "/index.html",
+  "scope": "/",
+
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1d4ed8",
+  "background_color": "#ffffff",
+
+  "categories": ["utilities", "productivity", "development"],
+
+  "permissions": [
+    "file-system",
+    "storage"
+  ]
+}
